@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>云记事本</title>
+    <meta
+      name="description"
+      content="一个简单好用的本地记事本，支持新建、编辑、搜索、删除和自动保存。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-frame">
+      <header class="app-topbar">
+        <div class="brand brand-compact">
+          <div class="brand-mark">记</div>
+          <div>
+            <h1>云记事本</h1>
+            <p>像手机一样顺手记录</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="primary-button" id="newNoteBtn" type="button">新建</button>
+          <button class="text-button" id="clearAllBtn" type="button">清空</button>
+        </div>
+      </header>
+
+      <main class="shell">
+        <section class="panel panel-list">
+          <label class="search-box" for="searchInput">
+            <span>搜索记事</span>
+            <input id="searchInput" type="search" placeholder="标题、内容或关键词" />
+          </label>
+
+          <div class="note-meta-row">
+            <span id="noteCount">0 条记事</span>
+            <span class="hint-text">本地自动保存</span>
+          </div>
+
+          <div class="note-list" id="noteList" aria-label="记事列表"></div>
+        </section>
+
+        <section class="panel editor-card">
+          <div class="editor-header">
+            <div>
+              <p class="section-label">当前记事</p>
+              <h2 id="editorTitle">未选择</h2>
+            </div>
+            <span class="editor-status-chip">iOS 风格</span>
+          </div>
+
+          <label class="field" for="titleInput">
+            <span>标题</span>
+            <input id="titleInput" type="text" placeholder="输入标题" disabled />
+          </label>
+
+          <label class="field" for="contentInput">
+            <span>内容</span>
+            <textarea
+              id="contentInput"
+              rows="16"
+              placeholder="开始记录你的想法..."
+              disabled
+            ></textarea>
+          </label>
+
+          <div class="editor-actions dock">
+            <button class="ghost-button" id="togglePinBtn" type="button" disabled>置顶</button>
+            <button class="danger-button" id="deleteNoteBtn" type="button" disabled>删除</button>
+          </div>
+
+          <div class="status-row">
+            <span id="statusText">先新建一条记事开始使用。</span>
+            <span id="lastSavedText"></span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="noteItemTemplate">
+      <button class="note-item" type="button">
+        <div class="note-item-top">
+          <strong class="note-item-title"></strong>
+          <span class="pin-badge">置顶</span>
+        </div>
+        <p class="note-item-preview"></p>
+        <div class="note-item-footer">
+          <span class="note-item-time"></span>
+          <span class="note-item-count"></span>
+        </div>
+      </button>
+    </template>
+  </body>
+</html>
